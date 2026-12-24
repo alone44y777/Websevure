@@ -1,0 +1,2557 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian-gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dark Empire JS Secret &amp; Architecture Auditor | V2 Command Deck</title>
+  <link id="faviconLink" rel="icon" type="image/jpeg" href="https://dark-empire-web-code-extracter.vercel.app/assets/IMG-20260315-WA0033.jpg?v=3" />
+  <link id="appleIconLink" rel="apple-touch-icon" href="https://dark-empire-web-code-extracter.vercel.app/assets/IMG-20260315-WA0033.jpg?v=3" />
+  <meta property="og:title" content="Dark Empire JS Secret &amp; Architecture Auditor" />
+  <meta property="og:description" content="Audit JS bundles, routes, APIs, source maps, and masked secrets with visual flowcharts and PNG/JPG/SVG report exports." />
+  <meta property="og:image" content="https://dark-empire-web-code-extracter.vercel.app/assets/IMG-20260315-WA0033.jpg?v=3" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================
+       UNIQUE THEME PALETTES (5)
+       ========================= */
+    :root,
+    html[data-theme="obsidian-gold"] {
+      --bg: #07080d;
+      --bg-2: #0e1018;
+      --panel: #10131e;
+      --panel-alt: #161a29;
+      --border: #2a2f45;
+      --accent: #f5b841;
+      --accent-soft: rgba(245, 184, 65, 0.14);
+      --accent-glow: rgba(245, 184, 65, 0.32);
+      --secondary: #2dd4bf;
+      --secondary-soft: rgba(45, 212, 191, 0.12);
+      --text: #f1f5f9;
+      --muted: #98a2b8;
+      --danger: #ff4d6d;
+      --warn: #fbbf24;
+      --ok: #34d399;
+      --btn-text: #0a0b10;
+      --grid-line: rgba(245, 184, 65, 0.12);
+      --node-color: #2dd4bf;
+    }
+
+    html[data-theme="void-crimson"] {
+      --bg: #080406;
+      --bg-2: #11080c;
+      --panel: #140a0f;
+      --panel-alt: #1d0f16;
+      --border: #3a1a26;
+      --accent: #ff3b5c;
+      --accent-soft: rgba(255, 59, 92, 0.15);
+      --accent-glow: rgba(255, 59, 92, 0.34);
+      --secondary: #ff9466;
+      --secondary-soft: rgba(255, 148, 102, 0.13);
+      --text: #fdf2f4;
+      --muted: #b08f99;
+      --danger: #ff4d6d;
+      --warn: #fbbf24;
+      --ok: #34d399;
+      --btn-text: #0d0306;
+      --grid-line: rgba(255, 59, 92, 0.13);
+      --node-color: #ff9466;
+    }
+
+    html[data-theme="matrix-jade"] {
+      --bg: #040a08;
+      --bg-2: #08130f;
+      --panel: #0a1712;
+      --panel-alt: #10221b;
+      --border: #1d4436;
+      --accent: #10f5a0;
+      --accent-soft: rgba(16, 245, 160, 0.14);
+      --accent-glow: rgba(16, 245, 160, 0.32);
+      --secondary: #38bdf8;
+      --secondary-soft: rgba(56, 189, 248, 0.12);
+      --text: #ecfdf5;
+      --muted: #88ab9d;
+      --danger: #ff5c77;
+      --warn: #fbbf24;
+      --ok: #10f5a0;
+      --btn-text: #03110b;
+      --grid-line: rgba(16, 245, 160, 0.12);
+      --node-color: #38bdf8;
+    }
+
+    html[data-theme="hyper-cobalt"] {
+      --bg: #040812;
+      --bg-2: #0a1224;
+      --panel: #0c1529;
+      --panel-alt: #12203c;
+      --border: #213763;
+      --accent: #4f9cff;
+      --accent-soft: rgba(79, 156, 255, 0.15);
+      --accent-glow: rgba(79, 156, 255, 0.34);
+      --secondary: #a78bfa;
+      --secondary-soft: rgba(167, 139, 250, 0.13);
+      --text: #eef4ff;
+      --muted: #8fa6c9;
+      --danger: #ff5c77;
+      --warn: #fbbf24;
+      --ok: #34d399;
+      --btn-text: #030916;
+      --grid-line: rgba(79, 156, 255, 0.13);
+      --node-color: #a78bfa;
+    }
+
+    html[data-theme="velvet-orchid"] {
+      --bg: #090510;
+      --bg-2: #120b1f;
+      --panel: #150e24;
+      --panel-alt: #1f1434;
+      --border: #3d2761;
+      --accent: #e879f9;
+      --accent-soft: rgba(232, 121, 249, 0.15);
+      --accent-glow: rgba(232, 121, 249, 0.34);
+      --secondary: #38f0ff;
+      --secondary-soft: rgba(56, 240, 255, 0.12);
+      --text: #f8f0ff;
+      --muted: #a695be;
+      --danger: #ff5c8a;
+      --warn: #fbbf24;
+      --ok: #34d399;
+      --btn-text: #100414;
+      --grid-line: rgba(232, 121, 249, 0.13);
+      --node-color: #38f0ff;
+    }
+
+    /* =========================
+       BASE & RESET
+       ========================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, var(--bg-2) 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    /* 3D Art Canvas Background */
+    #bg3d {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+
+    /* Subtle top radial aura (no blur filter) */
+    .aura-top {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(920px, 140vw);
+      height: 360px;
+      background: radial-gradient(ellipse at center, var(--accent-soft) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+    }
+
+    .display-font {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================
+       SURFACE CARDS
+       ========================= */
+    .deck-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      position: relative;
+    }
+
+    .deck-card-accent {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft), 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    /* =========================
+       TOP COMMAND BAR
+       ========================= */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s, color 0.2s;
+    }
+
+    .nav-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Theme Dropdown */
+    .theme-dropdown {
+      position: relative;
+    }
+
+    .theme-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: var(--panel-alt);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 14px var(--accent-soft);
+    }
+
+    .theme-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .theme-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 195px;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      display: none;
+      z-index: 60;
+    }
+
+    .theme-menu.open {
+      display: grid;
+      gap: 4px;
+    }
+
+    .theme-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .theme-opt:hover,
+    .theme-opt.active {
+      background: var(--panel-alt);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* =========================
+       HERO + MOTION SENSOR LOGO
+       ========================= */
+    .hero {
+      padding: 24px 22px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, var(--accent-soft) 0%, transparent 42%),
+        linear-gradient(300deg, var(--secondary-soft) 0%, transparent 46%);
+      pointer-events: none;
+      border-radius: 18px;
+    }
+
+    /* Motion Sensor Radar Ring Around Logo */
+    .sensor-stage {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .sensor-sonar {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      opacity: 0;
+      animation: sonarPing 2.8s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+      pointer-events: none;
+    }
+
+    .sensor-sonar.delay {
+      animation-delay: 1.4s;
+      border-color: var(--secondary);
+    }
+
+    @keyframes sonarPing {
+      0% { transform: scale(0.76); opacity: 0.85; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    .sensor-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed var(--accent);
+      opacity: 0.8;
+      animation: spinSlow 14s linear infinite;
+    }
+
+    .sensor-ring-sweep {
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, transparent 255deg, var(--accent-glow) 335deg, var(--accent) 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      animation: spinSlow 3.6s linear infinite;
+    }
+
+    .sensor-orbit {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      animation: spinRev 7.5s linear infinite;
+    }
+
+    .sensor-orbit::before,
+    .sensor-orbit::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--secondary);
+      box-shadow: 0 0 10px var(--secondary);
+    }
+
+    .sensor-orbit::before {
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .sensor-orbit::after {
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .sensor-bracket {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--secondary);
+      border-style: solid;
+      opacity: 0.85;
+    }
+    .sb-tl { top: -2px; left: -2px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+    .sb-tr { top: -2px; right: -2px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+    .sb-bl { bottom: -2px; left: -2px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+    .sb-br { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinRev {
+      to { transform: rotate(-360deg); }
+    }
+
+    .logo-core {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 0 22px var(--accent-glow);
+      background: #050609;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo-core img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    .feature-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .mini-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      color: var(--secondary);
+    }
+
+    /* =========================
+       SCAN COMMAND DECK
+       ========================= */
+    .scanner-deck {
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .url-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .url-prefix {
+      position: absolute;
+      left: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .url-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 13px 14px 13px 54px;
+      border-radius: 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .url-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .btn-primary,
+    .btn-ghost,
+    .chip-btn {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.16s, border-color 0.2s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 0 22px;
+      font-size: 0.9rem;
+      min-height: 48px;
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      background: var(--panel-alt);
+      color: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 15px;
+      font-size: 0.82rem;
+      min-height: 48px;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--secondary);
+    }
+
+    .meta-rows {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .chip-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chip-btn.accent-outline {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .chip-btn.danger-outline {
+      color: var(--danger);
+      border-color: rgba(255, 77, 109, 0.35);
+    }
+
+    /* Progress & Status */
+    .scan-progress {
+      margin-top: 12px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--bg);
+      overflow: hidden;
+      display: none;
+    }
+
+    .scan-progress.active {
+      display: block;
+    }
+
+    .scan-progress-bar {
+      height: 100%;
+      width: 42%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--secondary));
+      animation: indeterminate 1.25s ease-in-out infinite;
+    }
+
+    @keyframes indeterminate {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+
+    .status-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--secondary);
+      display: none;
+    }
+
+    .status-banner.error {
+      border-color: rgba(255, 77, 109, 0.5);
+      color: var(--danger);
+      background: rgba(255, 77, 109, 0.08);
+    }
+
+    /* =========================
+       RESULTS BENTO SECTION
+       ========================= */
+    .results-section {
+      display: none;
+      margin-bottom: 18px;
+    }
+
+    .results-section.visible {
+      display: block;
+    }
+
+    .data-mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .source-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-live {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    .badge-sample {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warn);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+
+    .kpi-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .kpi-val {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+      line-height: 1.1;
+    }
+
+    .score-track {
+      margin-top: 8px;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .score-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--secondary));
+      transition: width 0.5s ease;
+    }
+
+    /* Export Ribbon */
+    .export-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .export-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .export-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 11px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--btn-text);
+      border-color: var(--accent);
+    }
+
+    /* Panels */
+    .panel-box {
+      padding: 18px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .filter-input {
+      width: 100%;
+      margin-bottom: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .filter-input:focus {
+      border-color: var(--secondary);
+    }
+
+    .item-list {
+      display: grid;
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .data-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      word-break: break-all;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .badge-int { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+    .badge-ext { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .badge-crit { background: rgba(255, 77, 109, 0.18); color: var(--danger); }
+    .badge-warn { background: rgba(251, 191, 36, 0.18); color: var(--warn); }
+
+    .sev-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sev-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* BIG FLOWCHART STAGE */
+    .flow-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .flow-viewport {
+      background: #05070c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      min-height: 520px;
+      max-height: 760px;
+      overflow: auto;
+      padding: 14px;
+      display: grid;
+      place-items: start center;
+    }
+
+    .flow-canvas-wrap {
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+      width: 100%;
+    }
+
+    #flowCanvasDisplay {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #flowSvgWrap {
+      width: 100%;
+      text-align: center;
+    }
+
+    #flowchartImg {
+      max-width: 100%;
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    #rawJsonBox {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--secondary);
+      max-height: 460px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* =========================
+       VISIBLE HOW-TO-USE GUIDE BOX
+       ========================= */
+    .guide-box {
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .guide-step {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.85rem;
+    }
+
+    .guide-step h3 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .guide-step p {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .responsible-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-size: 0.82rem;
+    }
+
+    /* =========================
+       DISTINCT CYBER TERMINAL BOX (NON-LINUX)
+       Contrasting Palette from Entire Site
+       ========================= */
+    .empire-terminal-box {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #02121a 0%, #041d29 52%, #020b12 100%);
+      border: 2px solid #00f0ff;
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.24), inset 0 0 36px rgba(0, 240, 255, 0.08);
+      margin-bottom: 14px;
+    }
+
+    .empire-terminal-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0, 240, 255, 0.035) 3px,
+        rgba(0, 240, 255, 0.035) 4px
+      );
+      pointer-events: none;
+    }
+
+    .term-hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      background: rgba(0, 240, 255, 0.11);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: #7df9ff;
+      letter-spacing: 0.08em;
+    }
+
+    .term-hud-dots {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .hud-seg {
+      width: 14px;
+      height: 5px;
+      border-radius: 3px;
+      background: #00f0ff;
+    }
+
+    .hud-seg.alt {
+      background: #ffb703;
+      width: 8px;
+    }
+
+    .term-body {
+      padding: 26px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .term-channel {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: #ffb703;
+      letter-spacing: 0.14em;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .term-statement {
+      font-size: clamp(0.95rem, 2.3vw, 1.32rem);
+      line-height: 1.7;
+      color: #e6ffff;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+      letter-spacing: 0.03em;
+      word-break: break-word;
+    }
+
+    .term-cursor {
+      display: inline-block;
+      width: 10px;
+      height: 18px;
+      background: #00f0ff;
+      vertical-align: middle;
+      margin-left: 6px;
+      box-shadow: 0 0 10px #00f0ff;
+      animation: blinkHud 1s steps(1) infinite;
+    }
+
+    @keyframes blinkHud {
+      50% { opacity: 0; }
+    }
+
+    .term-foot {
+      padding: 8px 16px;
+      border-top: 1px solid rgba(0, 240, 255, 0.25);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      color: #62d4e8;
+    }
+
+    /* Footer */
+    .footer-line {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 6px 0;
+    }
+
+    .footer-line strong {
+      color: var(--accent);
+    }
+
+    /* Fullscreen Flowchart Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 8, 0.9);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: min(1240px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--panel);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    #modalFlowCanvas {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kpi-grid .kpi-card:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        padding: 20px 16px;
+      }
+      .feature-strip {
+        justify-content: center;
+      }
+      .input-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-primary,
+      .btn-ghost {
+        width: 100%;
+      }
+      .flow-viewport {
+        min-height: 380px;
+      }
+      #flowchartImg {
+        min-width: 560px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lightweight 3D Art Background Canvas -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="aura-top" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>DARK EMPIRE RECON ENGINE // V2</span>
+      </div>
+
+      <div class="top-actions">
+        <a href="#guideSection" class="nav-chip">📖 Usage Guide</a>
+        <div class="theme-dropdown">
+          <button type="button" class="theme-trigger" id="themeBtn" aria-expanded="false" aria-haspopup="listbox">
+            <span class="theme-dot" id="themeSwatch" style="background:#f5b841;"></span>
+            <span id="themeLabel">Obsidian Gold</span>
+            <span>▾</span>
+          </button>
+          <div class="theme-menu" id="themeMenu" role="listbox">
+            <button type="button" class="theme-opt active" data-theme="obsidian-gold" data-label="Obsidian Gold" data-swatch="#f5b841">
+              <span class="theme-dot" style="background:#f5b841;"></span>Obsidian Gold
+            </button>
+            <button type="button" class="theme-opt" data-theme="void-crimson" data-label="Void Crimson" data-swatch="#ff3b5c">
+              <span class="theme-dot" style="background:#ff3b5c;"></span>Void Crimson
+            </button>
+            <button type="button" class="theme-opt" data-theme="matrix-jade" data-label="Matrix Jade" data-swatch="#10f5a0">
+              <span class="theme-dot" style="background:#10f5a0;"></span>Matrix Jade
+            </button>
+            <button type="button" class="theme-opt" data-theme="hyper-cobalt" data-label="Hyper Cobalt" data-swatch="#4f9cff">
+              <span class="theme-dot" style="background:#4f9cff;"></span>Hyper Cobalt
+            </button>
+            <button type="button" class="theme-opt" data-theme="velvet-orchid" data-label="Velvet Orchid" data-swatch="#e879f9">
+              <span class="theme-dot" style="background:#e879f9;"></span>Velvet Orchid
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero with Motion-Sensor Logo Ring -->
+    <header class="deck-card deck-card-accent hero">
+      <div class="sensor-stage" aria-label="Dark Empire Tech Logo with Motion Sensor">
+        <div class="sensor-sonar"></div>
+        <div class="sensor-sonar delay"></div>
+        <div class="sensor-ring-outer"></div>
+        <div class="sensor-ring-sweep"></div>
+        <div class="sensor-orbit"></div>
+        <span class="sensor-bracket sb-tl"></span>
+        <span class="sensor-bracket sb-tr"></span>
+        <span class="sensor-bracket sb-bl"></span>
+        <span class="sensor-bracket sb-br"></span>
+        <div class="logo-core">
+          <img src="https://dark-empire-web-code-extracter.vercel.app/assets/IMG-20260315-WA0033.jpg?v=3" alt="Dark Empire Tech Logo" />
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="hero-kicker">◆ DEFENSIVE JS ARCHITECTURE &amp; SECRET AUDITOR</div>
+        <h1>DARK EMPIRE <span>SECURITY</span> AUDITOR</h1>
+        <p class="hero-sub">
+          Inspect frontend JavaScript bundles, map discovered routes and backend APIs, detect masked secrets or public source maps, and export the complete result flow as crisp <strong>PNG</strong>, <strong>JPG</strong>, or <strong>SVG</strong> diagrams.
+        </p>
+        <div class="feature-strip">
+          <span class="mini-tag">BIG FLOWCHART</span>
+          <span class="mini-tag">PNG / JPG / SVG EXPORT</span>
+          <span class="mini-tag">3D PERSPECTIVE BG</span>
+          <span class="mini-tag">5 UNIQUE THEMES</span>
+          <span class="mini-tag">MOBILE SMOOTH</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scanner Command Deck -->
+    <section class="deck-card scanner-deck">
+      <div class="input-grid">
+        <div class="url-wrap">
+          <span class="url-prefix">URL:</span>
+          <input type="text" id="targetUrl" class="url-input" placeholder="https://your-site.vercel.app" autocomplete="url" />
+        </div>
+        <button type="button" id="scanBtn" class="btn-primary">⚡ RUN AUDIT</button>
+        <button type="button" id="sampleBtn" class="btn-ghost">🧪 LOAD SAMPLE</button>
+      </div>
+
+      <div class="meta-rows">
+        <div class="chip-row">
+          <span>Quick Targets:</span>
+          <button type="button" class="chip-btn preset-btn" data-url="https://dark-empire-web-code-extracter.vercel.app/">Extractor App</button>
+          <button type="button" class="chip-btn preset-btn" data-url="https://nexgen-tech-pk.vercel.app/">NexGen Tech PK</button>
+        </div>
+        <div class="chip-row hidden" id="historyRow">
+          <span>Recent Scans:</span>
+          <span id="historyChips" style="display:inline-flex;flex-wrap:wrap;gap:6px;"></span>
+          <button type="button" class="chip-btn danger-outline" id="clearHistoryBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="scan-progress" id="scanProgress">
+        <div class="scan-progress-bar"></div>
+      </div>
+      <div class="status-banner" id="statusBar"></div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results">
+      <div class="data-mode-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="dataModeBadge" class="source-badge badge-live">LIVE AUDIT</span>
+          <span class="mono" style="font-size:0.78rem;color:var(--muted);" id="scannedTargetLabel">—</span>
+        </div>
+        <span class="mono" style="font-size:0.74rem;color:var(--muted);" id="scannedTimeStamp">—</span>
+      </div>
+
+      <!-- KPI Bento Row -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Security Grade</div>
+          <div class="kpi-val" id="statGrade">—</div>
+          <div class="score-track"><div class="score-fill" id="scoreBarFill"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">JS Bundles</div>
+          <div class="kpi-val" id="statJs">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Frontend Routes</div>
+          <div class="kpi-val" id="statFe">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Backend APIs</div>
+          <div class="kpi-val" id="statBe">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Scan Latency</div>
+          <div class="kpi-val" id="statTime">0ms</div>
+        </div>
+      </div>
+
+      <!-- Export Ribbon -->
+      <div class="deck-card export-ribbon">
+        <div class="export-group">
+          <span class="export-label">EXPORT FULL RESULT FLOW:</span>
+          <button type="button" class="chip-btn accent-outline" id="exportPngBtn">⬇ DOWNLOAD .PNG</button>
+          <button type="button" class="chip-btn accent-outline" id="exportJpgBtn">⬇ DOWNLOAD .JPG</button>
+          <button type="button" class="chip-btn" id="exportSvgBtn">⬇ FLOW .SVG</button>
+        </div>
+        <div class="export-group">
+          <button type="button" class="chip-btn" id="exportTxtBtn">⬇ .TXT</button>
+          <button type="button" class="chip-btn" id="exportJsonBtn">⬇ .JSON</button>
+          <button type="button" class="chip-btn" id="copyShareBtn">📋 SHARE SUMMARY</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-tab="flow">🗺 Architecture Flow (Big)</button>
+        <button type="button" class="tab-btn" data-tab="frontend">Frontend Routes</button>
+        <button type="button" class="tab-btn" data-tab="backend">Backend APIs</button>
+        <button type="button" class="tab-btn" data-tab="security">Secrets &amp; Security</button>
+        <button type="button" class="tab-btn" data-tab="json">Raw JSON</button>
+      </div>
+
+      <!-- Tab: Big Flowchart -->
+      <div id="tab-flow" class="deck-card panel-box tab-panel">
+        <div class="panel-head">
+          <span class="panel-title">FULL RESULT FLOW &amp; ARCHITECTURE MAP</span>
+          <div class="flow-controls">
+            <button type="button" class="chip-btn accent-outline" id="flowModeCanvasBtn">Full Result Map</button>
+            <button type="button" class="chip-btn" id="flowModeSvgBtn">API SVG</button>
+            <button type="button" class="chip-btn" id="zoomOutBtn">−</button>
+            <span class="mono" style="font-size:0.74rem;color:var(--muted);" id="zoomLabel">100%</span>
+            <button type="button" class="chip-btn" id="zoomInBtn">+</button>
+            <button type="button" class="chip-btn" id="zoomResetBtn">Reset</button>
+            <button type="button" class="chip-btn" id="fullscreenFlowBtn">⛶ Fullscreen</button>
+          </div>
+        </div>
+        <div class="flow-viewport">
+          <div class="flow-canvas-wrap" id="flowZoomWrap">
+            <canvas id="flowCanvasDisplay"></canvas>
+            <div id="flowSvgWrap" class="hidden">
+              <img id="flowchartImg" src="" alt="API Architecture Flowchart SVG" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Frontend Routes -->
+      <div id="tab-frontend" class="deck-card panel-box tab-panel hidden">
+        <div class="panel-head">
+          <span class="panel-title">DISCOVERED FRONTEND ROUTES</span>
+          <button type="button" class="chip-btn" id="copyFeBtn">Copy All</button>
+        </div>
+        <input type="text" class="filter-input" id="feFilter" placeholder="Filter frontend routes..." />
+        <div class="item-list" id="frontendList"></div>
+      </div>
+
+      <!-- Tab: Backend APIs -->
+      <div id="tab-backend" class="deck-card panel-box tab-panel hidden">
+        <div class="panel-head">
+          <span class="panel-title">BACKEND API ENDPOINTS</span>
+          <button type="button" class="chip-btn" id="copyBeBtn">Copy All</button>
+        </div>
+        <input type="text" class="filter-input" id="beFilter" placeholder="Filter internal or external APIs..." />
+        <div class="item-list" id="backendList"></div>
+      </div>
+
+      <!-- Tab: Security & Secrets -->
+      <div id="tab-security" class="deck-card panel-box tab-panel hidden">
+        <div class="panel-head">
+          <span class="panel-title">SECRET AUDIT, SOURCE MAPS &amp; FIXES</span>
+          <button type="button" class="chip-btn" id="copyFixesBtn">Copy Fixes</button>
+        </div>
+        <div class="sev-pills" id="sevFilters">
+          <button type="button" class="chip-btn sev-pill active" data-sev="ALL">ALL</button>
+          <button type="button" class="chip-btn sev-pill" data-sev="HIGH">CRITICAL / HIGH</button>
+          <button type="button" class="chip-btn sev-pill" data-sev="MEDIUM">MEDIUM / LOW</button>
+        </div>
+        <div class="item-list" id="securityList"></div>
+      </div>
+
+      <!-- Tab: Raw JSON -->
+      <div id="tab-json" class="deck-card panel-box tab-panel hidden">
+        <div class="panel-head">
+          <span class="panel-title">RAW AUDIT JSON</span>
+          <button type="button" class="chip-btn" id="copyJsonBtn">Copy JSON</button>
+        </div>
+        <pre id="rawJsonBox"></pre>
+      </div>
+    </section>
+
+    <!-- Dedicated Visible Tool Guide Box -->
+    <section class="deck-card guide-box" id="guideSection">
+      <div class="panel-head" style="margin-bottom:0;">
+        <span class="panel-title">📖 COMPLETE GUIDE — HOW TO USE THIS TOOL</span>
+        <span class="mono" style="font-size:0.72rem;color:var(--muted);">STEP-BY-STEP</span>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-step">
+          <h3>01 // Enter Target URL</h3>
+          <p>Paste the link of a website you own or have permission to review (e.g. <code>https://your-site.vercel.app</code>) and tap <strong>RUN AUDIT</strong>. Want to preview first? Tap <strong>LOAD SAMPLE</strong>.</p>
+        </div>
+        <div class="guide-step">
+          <h3>02 // Inspect Big Flow Map</h3>
+          <p>The <strong>Architecture Flow (Big)</strong> tab draws your full scan hierarchy: Target → JS Bundles → Frontend Routes, APIs, Secrets, and Fixes. Use Zoom (<code>+</code>/<code>−</code>) or <strong>Fullscreen</strong> to inspect closely.</p>
+        </div>
+        <div class="guide-step">
+          <h3>03 // Export PNG / JPG / SVG</h3>
+          <p>Tap <strong>DOWNLOAD .PNG</strong> or <strong>DOWNLOAD .JPG</strong> to save the entire visual report + flowchart as a single high-res shareable image. You can also export <strong>.SVG</strong>, <strong>.TXT</strong>, or <strong>.JSON</strong>.</p>
+        </div>
+        <div class="guide-step">
+          <h3>04 // Fix Security Risks</h3>
+          <p>Open <strong>Secrets &amp; Security</strong> to filter masked keys and check if public <code>.js.map</code> source maps are exposed. Rotate any leaked keys immediately and move them to backend <code>.env</code> variables.</p>
+        </div>
+      </div>
+
+      <div class="responsible-box">
+        <strong>Responsible Use Notice:</strong> Use this auditor strictly for educational learning and websites you own or are explicitly authorized to review. Secret values shown here are masked for defensive safety.
+      </div>
+    </section>
+
+    <!-- Distinct Contrasting Non-Linux Cyber Terminal Box -->
+    <section class="empire-terminal-box" aria-label="Dark Empire Project Console">
+      <div class="term-hud-bar">
+        <span class="term-hud-dots">
+          <span class="hud-seg"></span>
+          <span class="hud-seg alt"></span>
+          <span class="hud-seg"></span>
+          <span style="margin-left:6px;">EMPIRE-HUD :: CORE BROADCAST</span>
+        </span>
+        <span>STATUS: ONLINE // FREE MEMBER ACCESS</span>
+      </div>
+      <div class="term-body">
+        <div class="term-channel">[ TELEMETRY NODE // OFFICIAL DECLARATION ]</div>
+        <div class="term-statement">
+          𝗔-𝗣𝗥𝗢𝗝𝗘𝗖𝗧-𝗢𝗙-<br />
+          𝗗𝗔𝗥𝗞-𝗘𝗠𝗣𝗜𝗥𝗘-𝗧𝗘𝗖𝗛-𝗣𝗞-𝗧𝗢-𝗣𝗥𝗢𝗩𝗜𝗗𝗘-𝗙𝗥𝗘𝗘-𝗧𝗢𝗢𝗟𝗦-𝗙𝗢𝗥-𝗔𝗟𝗟-𝗠𝗘𝗠𝗕𝗘𝗥𝗦<span class="term-cursor" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="term-foot">
+        <span>CHANNEL: DARK EMPIRE TECH PK</span>
+        <span>MODE: DEFENSIVE &amp; EDUCATIONAL</span>
+        <span>ACCESS: OPEN</span>
+      </div>
+    </section>
+
+    <footer class="footer-line">
+      Powered By <strong>Dark Empire Tech</strong> | Owner <strong>Sardar Daud Arain</strong>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Flowchart Modal -->
+  <div id="flowModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Fullscreen Result Flowchart">
+    <div class="modal-card">
+      <div class="panel-head">
+        <span class="panel-title">FULLSCREEN RESULT FLOW</span>
+        <div class="flow-controls">
+          <button type="button" class="chip-btn accent-outline" id="modalPngBtn">⬇ .PNG</button>
+          <button type="button" class="chip-btn accent-outline" id="modalJpgBtn">⬇ .JPG</button>
+          <button type="button" class="chip-btn danger-outline" id="closeFlowModalBtn">✕ Close</button>
+        </div>
+      </div>
+      <canvas id="modalFlowCanvas"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://dark-empire-api-checker-v-01.vercel.app/api/audit";
+    const HISTORY_KEY = "de_auditor_v2_history";
+    const THEME_KEY = "de_auditor_v2_theme";
+
+    const SAMPLE_REPORT = {
+      status: "success",
+      target: "https://demo-app.darkempire.pk",
+      scanned_js_files: 6,
+      scan_time_ms: 842,
+      frontend_routes: [
+        "/",
+        "/dashboard",
+        "/tools/extractor",
+        "/tools/auditor",
+        "/docs/guide",
+        "/auth/login"
+      ],
+      backend_apis: {
+        internal: [
+          "/api/audit",
+          "/api/health",
+          "/api/reports/export",
+          "/api/auth/session"
+        ],
+        external: [
+          "https://api.github.com/repos/dark-empire/tools",
+          "https://fonts.googleapis.com"
+        ]
+      },
+      secret_audit: [
+        {
+          severity: "HIGH",
+          type: "Sample API Key Pattern",
+          file: "assets/app.bundle.js",
+          masked_value: "pk_live_****9f2a"
+        },
+        {
+          severity: "MEDIUM",
+          type: "Webhook URL Reference",
+          file: "assets/notify.chunk.js",
+          masked_value: "https://hooks.****/notify"
+        }
+      ],
+      source_maps: { exposed: true },
+      security_summary: {
+        grade: "B-",
+        score: 74,
+        fixes: [
+          "Move API keys out of client JS into server-side .env variables.",
+          "Disable public .js.map source map uploads in production builds.",
+          "Rotate any credential previously committed to frontend bundles.",
+          "Add Content-Security-Policy (CSP) and X-Content-Type-Options headers."
+        ]
+      }
+    };
+
+    let latestReport = null;
+    let isSampleMode = false;
+    let activeSeverity = "ALL";
+    let flowZoom = 1;
+    let flowViewMode = "canvas"; // "canvas" | "svg"
+
+    const el = {
+      targetUrl: document.getElementById("targetUrl"),
+      scanBtn: document.getElementById("scanBtn"),
+      sampleBtn: document.getElementById("sampleBtn"),
+      scanProgress: document.getElementById("scanProgress"),
+      statusBar: document.getElementById("statusBar"),
+      results: document.getElementById("results"),
+      dataModeBadge: document.getElementById("dataModeBadge"),
+      scannedTargetLabel: document.getElementById("scannedTargetLabel"),
+      scannedTimeStamp: document.getElementById("scannedTimeStamp"),
+      themeBtn: document.getElementById("themeBtn"),
+      themeMenu: document.getElementById("themeMenu"),
+      themeLabel: document.getElementById("themeLabel"),
+      themeSwatch: document.getElementById("themeSwatch"),
+      historyRow: document.getElementById("historyRow"),
+      historyChips: document.getElementById("historyChips"),
+      clearHistoryBtn: document.getElementById("clearHistoryBtn"),
+      feFilter: document.getElementById("feFilter"),
+      beFilter: document.getElementById("beFilter"),
+      frontendList: document.getElementById("frontendList"),
+      backendList: document.getElementById("backendList"),
+      securityList: document.getElementById("securityList"),
+      rawJsonBox: document.getElementById("rawJsonBox"),
+      flowCanvasDisplay: document.getElementById("flowCanvasDisplay"),
+      modalFlowCanvas: document.getElementById("modalFlowCanvas"),
+      flowSvgWrap: document.getElementById("flowSvgWrap"),
+      flowchartImg: document.getElementById("flowchartImg"),
+      flowZoomWrap: document.getElementById("flowZoomWrap"),
+      zoomLabel: document.getElementById("zoomLabel"),
+      flowModal: document.getElementById("flowModal")
+    };
+
+    /* =========================
+       THEME HELPERS
+       ========================= */
+    function getThemeColors() {
+      const s = getComputedStyle(document.documentElement);
+      return {
+        bg: s.getPropertyValue("--bg").trim() || "#07080d",
+        panel: s.getPropertyValue("--panel").trim() || "#10131e",
+        panelAlt: s.getPropertyValue("--panel-alt").trim() || "#161a29",
+        border: s.getPropertyValue("--border").trim() || "#2a2f45",
+        accent: s.getPropertyValue("--accent").trim() || "#f5b841",
+        secondary: s.getPropertyValue("--secondary").trim() || "#2dd4bf",
+        text: s.getPropertyValue("--text").trim() || "#f1f5f9",
+        muted: s.getPropertyValue("--muted").trim() || "#98a2b8",
+        danger: s.getPropertyValue("--danger").trim() || "#ff4d6d",
+        warn: s.getPropertyValue("--warn").trim() || "#fbbf24",
+        ok: s.getPropertyValue("--ok").trim() || "#34d399",
+        grid: s.getPropertyValue("--grid-line").trim() || "rgba(245,184,65,0.12)",
+        node: s.getPropertyValue("--node-color").trim() || "#2dd4bf"
+      };
+    }
+
+    function applyTheme(themeId) {
+      document.documentElement.setAttribute("data-theme", themeId);
+      document.querySelectorAll(".theme-opt").forEach((b) => {
+        const active = b.dataset.theme === themeId;
+        b.classList.toggle("active", active);
+        if (active) {
+          el.themeLabel.textContent = b.dataset.label;
+          el.themeSwatch.style.background = b.dataset.swatch;
+        }
+      });
+      try { localStorage.setItem(THEME_KEY, themeId); } catch {}
+      if (latestReport) renderFullResultCanvas(el.flowCanvasDisplay, latestReport);
+    }
+
+    /* =========================
+       LIGHTWEIGHT 3D ART BACKGROUND
+       ========================= */
+    (function init3DBg() {
+      const canvas = document.getElementById("bg3d");
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, raf = null, t = 0;
+      let particles = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = w < 700 ? 18 : 34;
+        particles = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * w,
+          y: Math.random() * h * 0.72,
+          z: 0.35 + Math.random() * 0.9,
+          r: 2 + Math.random() * 3.5,
+          phase: i * 0.8
+        }));
+      }
+
+      function draw() {
+        if (document.hidden) {
+          raf = requestAnimationFrame(draw);
+          return;
+        }
+        t += 0.008;
+        const c = getThemeColors();
+        ctx.clearRect(0, 0, w, h);
+
+        // 3D Perspective Horizon Grid
+        const horizon = h * 0.56;
+        const cx = w * 0.5;
+        ctx.strokeStyle = c.grid;
+        ctx.lineWidth = 1;
+
+        // Vertical converging rails
+        const cols = w < 700 ? 10 : 16;
+        for (let i = -cols / 2; i <= cols / 2; i++) {
+          ctx.beginPath();
+          ctx.moveTo(cx + i * 26, horizon);
+          ctx.lineTo(cx + i * (w / cols) * 2.5, h + 10);
+          ctx.stroke();
+        }
+
+        // Moving horizontal perspective lines
+        const rows = 10;
+        const scroll = (t * 0.55) % 1;
+        for (let i = 0; i < rows; i++) {
+          const p = (i + scroll) / rows;
+          const y = horizon + Math.pow(p, 2.25) * (h - horizon + 20);
+          ctx.globalAlpha = Math.min(1, p * 1.15) * 0.9;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // Subtle glowing horizon line
+        const hGrad = ctx.createLinearGradient(0, horizon, w, horizon);
+        hGrad.addColorStop(0, "transparent");
+        hGrad.addColorStop(0.5, c.accent);
+        hGrad.addColorStop(1, "transparent");
+        ctx.strokeStyle = hGrad;
+        ctx.globalAlpha = 0.25;
+        ctx.beginPath();
+        ctx.moveTo(0, horizon);
+        ctx.lineTo(w, horizon);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        // Floating 3D-depth diamond nodes
+        particles.forEach((pt) => {
+          const py = pt.y + Math.sin(t * 2 + pt.phase) * (8 * pt.z);
+          const s = pt.r * pt.z;
+          ctx.strokeStyle = pt.phase % 1.6 > 0.8 ? c.accent : c.node;
+          ctx.globalAlpha = 0.22 + 0.18 * pt.z;
+          ctx.beginPath();
+          ctx.moveTo(pt.x, py - s);
+          ctx.lineTo(pt.x + s, py);
+          ctx.lineTo(pt.x, py + s);
+          ctx.lineTo(pt.x - s, py);
+          ctx.closePath();
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+
+        raf = requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      raf = requestAnimationFrame(draw);
+    })();
+
+    /* =========================
+       UTILITIES
+       ========================= */
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showStatus(msg, isError = false) {
+      el.statusBar.style.display = "block";
+      el.statusBar.className = isError ? "status-banner error" : "status-banner";
+      el.statusBar.textContent = msg;
+    }
+
+    function hideStatus() {
+      el.statusBar.style.display = "none";
+    }
+
+    function normalizeUrl(raw) {
+      const t = raw.trim();
+      if (!t) return "";
+      return /^https?:\/\//i.test(t) ? t : `https://${t}`;
+    }
+
+    async function copyText(text, label) {
+      if (!text) return showStatus("Nothing to copy yet.", true);
+      try {
+        await navigator.clipboard.writeText(text);
+        showStatus(label);
+        setTimeout(hideStatus, 2200);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showStatus(label);
+          setTimeout(hideStatus, 2200);
+        } catch {
+          showStatus("Clipboard copy blocked.", true);
+        }
+        ta.remove();
+      }
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadFile(content, filename, mime) {
+      downloadBlob(new Blob([content], { type: mime }), filename);
+    }
+
+    /* =========================
+       HISTORY
+       ========================= */
+    function loadHistory() {
+      try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch { return []; }
+    }
+
+    function saveHistory(url, grade) {
+      try {
+        const next = [{ url, grade }, ...loadHistory().filter((i) => i.url !== url)].slice(0, 5);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+      } catch {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = loadHistory();
+      el.historyRow.classList.toggle("hidden", !list.length);
+      el.historyChips.innerHTML = list.map((item) => {
+        let host = item.url;
+        try { host = new URL(item.url).hostname; } catch {}
+        return `<button type="button" class="chip-btn hist-btn" data-url="${escapeHtml(item.url)}">${escapeHtml(host)} (${escapeHtml(item.grade)})</button>`;
+      }).join("");
+    }
+
+    /* =========================
+       BIG HIGH-RES RESULT FLOW CANVAS (PNG / JPG SAFE, NO CORS TAINT)
+       ========================= */
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      const angle = Math.atan2(y2 - y1, x2 - x1);
+      const len = 10;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - len * Math.cos(angle - Math.PI / 6), y2 - len * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - len * Math.cos(angle + Math.PI / 6), y2 - len * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function truncateText(ctx, text, maxW) {
+      const s = String(text ?? "");
+      if (ctx.measureText(s).width <= maxW) return s;
+      let out = s;
+      while (out.length > 4 && ctx.measureText(out + "...").width > maxW) {
+        out = out.slice(0, -1);
+      }
+      return out + "...";
+    }
+
+    function renderFullResultCanvas(canvas, data) {
+      const c = getThemeColors();
+      const fe = data.frontend_routes || [];
+      const beInt = (data.backend_apis && data.backend_apis.internal) || [];
+      const beExt = (data.backend_apis && data.backend_apis.external) || [];
+      const secrets = data.secret_audit || [];
+      const fixes = (data.security_summary && data.security_summary.fixes) || [];
+      const grade = (data.security_summary && data.security_summary.grade) || "—";
+      const score = (data.security_summary && data.security_summary.score) ?? "—";
+      const smExposed = Boolean(data.source_maps && data.source_maps.exposed);
+
+      const feShow = fe.slice(0, 12);
+      const apiAll = [
+        ...beInt.map((u) => ({ kind: "INT", val: u })),
+        ...beExt.map((u) => ({ kind: "EXT", val: u }))
+      ];
+      const apiShow = apiAll.slice(0, 12);
+      const secShow = secrets.slice(0, 8);
+      const fixShow = fixes.slice(0, 6);
+
+      const W = 1600;
+      const col1Rows = Math.max(feShow.length, apiShow.length, 2);
+      const detailBlockH = 88 + col1Rows * 34;
+      const secBlockH = 126 + Math.max(secShow.length, 1) * 42 + Math.max(fixShow.length, 1) * 32;
+      const H = 680 + detailBlockH + secBlockH + 100;
+
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, c.bg);
+      bgGrad.addColorStop(1, "#05070c");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Blueprint Grid
+      ctx.strokeStyle = c.grid;
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 48) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += 48) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      // Header Banner
+      roundRect(ctx, 40, 34, W - 80, 128, 18);
+      ctx.fillStyle = c.panel;
+      ctx.fill();
+      ctx.strokeStyle = c.accent;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = c.accent;
+      ctx.font = "700 34px 'Chakra Petch', sans-serif";
+      ctx.fillText("DARK EMPIRE // FULL RESULT & ARCHITECTURE FLOW", 74, 88);
+
+      ctx.fillStyle = c.text;
+      ctx.font = "500 20px 'IBM Plex Mono', monospace";
+      ctx.fillText(`TARGET: ${truncateText(ctx, data.target, 960)}`, 74, 128);
+
+      // Right Mode & Grade badge
+      const badgeLabel = isSampleMode ? "SAMPLE PREVIEW" : "LIVE AUDIT";
+      ctx.fillStyle = isSampleMode ? c.warn : c.ok;
+      ctx.font = "700 18px 'IBM Plex Mono', monospace";
+      ctx.textAlign = "right";
+      ctx.fillText(badgeLabel, W - 74, 76);
+
+      ctx.fillStyle = c.accent;
+      ctx.font = "700 36px 'Chakra Petch', sans-serif";
+      ctx.fillText(`GRADE ${grade} (${score})`, W - 74, 126);
+      ctx.textAlign = "left";
+
+      // KPI Strip
+      const kpis = [
+        ["JS BUNDLES", String(data.scanned_js_files ?? 0), c.secondary],
+        ["FRONTEND ROUTES", String(fe.length), c.accent],
+        ["INTERNAL APIS", String(beInt.length), c.ok],
+        ["EXTERNAL APIS", String(beExt.length), "#38bdf8"],
+        ["SECRETS FOUND", String(secrets.length), secrets.length ? c.danger : c.ok],
+        ["SOURCE MAPS", smExposed ? "EXPOSED" : "HIDDEN", smExposed ? c.danger : c.ok],
+        ["SCAN TIME", `${data.scan_time_ms ?? 0}ms`, c.text]
+      ];
+      const kpiW = (W - 80 - 6 * 14) / 7;
+      kpis.forEach(([label, val, col], idx) => {
+        const kx = 40 + idx * (kpiW + 14);
+        roundRect(ctx, kx, 184, kpiW, 88, 12);
+        ctx.fillStyle = c.panel;
+        ctx.fill();
+        ctx.strokeStyle = c.border;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = c.muted;
+        ctx.font = "600 12px 'IBM Plex Mono', monospace";
+        ctx.fillText(label, kx + 14, 214);
+
+        ctx.fillStyle = col;
+        ctx.font = "700 26px 'Chakra Petch', sans-serif";
+        ctx.fillText(val, kx + 14, 250);
+      });
+
+      // BIG ARCHITECTURE FLOW DIAGRAM
+      const fY = 296;
+      const fH = 340;
+      roundRect(ctx, 40, fY, W - 80, fH, 16);
+      ctx.fillStyle = "rgba(10, 14, 24, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = c.accent;
+      ctx.font = "700 18px 'Chakra Petch', sans-serif";
+      ctx.fillText("ARCHITECTURE TRACE FLOW", 68, fY + 34);
+
+      function drawNode(x, y, w, h, title, sub, stroke) {
+        roundRect(ctx, x, y, w, h, 14);
+        ctx.fillStyle = c.panelAlt;
+        ctx.fill();
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = stroke;
+        ctx.font = "700 19px 'Chakra Petch', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(title, x + w / 2, y + h / 2 - 4);
+
+        ctx.fillStyle = c.text;
+        ctx.font = "500 14px 'IBM Plex Mono', monospace";
+        ctx.fillText(truncateText(ctx, sub, w - 24), x + w / 2, y + h / 2 + 22);
+        ctx.textAlign = "left";
+      }
+
+      // 4-Stage Horizontal Flow
+      drawNode(80, fY + 130, 260, 100, "1. TARGET SITE", data.target, c.accent);
+      drawArrow(ctx, 340, fY + 180, 420, fY + 180, c.accent);
+
+      drawNode(420, fY + 130, 260, 100, "2. JS BUNDLES", `${data.scanned_js_files ?? 0} scripts parsed`, c.secondary);
+
+      // Branches from JS Bundles
+      const bx = 780;
+      drawArrow(ctx, 680, fY + 155, bx, fY + 95, c.accent);
+      drawArrow(ctx, 680, fY + 180, bx, fY + 180, c.ok);
+      drawArrow(ctx, 680, fY + 205, bx, fY + 265, "#38bdf8");
+
+      drawNode(bx, fY + 55, 290, 74, "3A. FRONTEND ROUTES", `${fe.length} discovered paths`, c.accent);
+      drawNode(bx, fY + 143, 290, 74, "3B. INTERNAL APIS", `${beInt.length} endpoints`, c.ok);
+      drawNode(bx, fY + 231, 290, 74, "3C. EXTERNAL APIS", `${beExt.length} third-party calls`, "#38bdf8");
+
+      // Converge to Security Audit Node
+      const sx = 1170;
+      drawArrow(ctx, bx + 290, fY + 95, sx, fY + 158, c.accent);
+      drawArrow(ctx, bx + 290, fY + 180, sx, fY + 180, secrets.length ? c.danger : c.ok);
+      drawArrow(ctx, bx + 290, fY + 265, sx, fY + 202, smExposed ? c.danger : c.ok);
+
+      drawNode(
+        sx,
+        fY + 118,
+        340,
+        124,
+        "4. SECURITY VERDICT",
+        `Grade ${grade} | ${secrets.length} secrets | Map: ${smExposed ? "EXPOSED" : "SAFE"}`,
+        secrets.length || smExposed ? c.danger : c.ok
+      );
+
+      // DETAIL COLUMNS: ROUTES + APIS
+      const dY = fY + fH + 24;
+      const halfW = (W - 80 - 24) / 2;
+
+      roundRect(ctx, 40, dY, halfW, detailBlockH, 14);
+      ctx.fillStyle = c.panel;
+      ctx.fill();
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = c.accent;
+      ctx.font = "700 18px 'Chakra Petch', sans-serif";
+      ctx.fillText(`FRONTEND ROUTES (${fe.length})`, 66, dY + 36);
+
+      ctx.font = "500 16px 'IBM Plex Mono', monospace";
+      if (!feShow.length) {
+        ctx.fillStyle = c.muted;
+        ctx.fillText("No frontend routes discovered.", 66, dY + 78);
+      } else {
+        feShow.forEach((r, i) => {
+          ctx.fillStyle = c.text;
+          ctx.fillText(truncateText(ctx, `→ ${r}`, halfW - 52), 66, dY + 78 + i * 34);
+        });
+      }
+
+      const col2X = 40 + halfW + 24;
+      roundRect(ctx, col2X, dY, halfW, detailBlockH, 14);
+      ctx.fillStyle = c.panel;
+      ctx.fill();
+      ctx.strokeStyle = c.border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = c.secondary;
+      ctx.font = "700 18px 'Chakra Petch', sans-serif";
+      ctx.fillText(`BACKEND APIS (${apiAll.length})`, col2X + 26, dY + 36);
+
+      ctx.font = "500 16px 'IBM Plex Mono', monospace";
+      if (!apiShow.length) {
+        ctx.fillStyle = c.muted;
+        ctx.fillText("No backend APIs discovered.", col2X + 26, dY + 78);
+      } else {
+        apiShow.forEach((a, i) => {
+          ctx.fillStyle = a.kind === "INT" ? c.ok : "#38bdf8";
+          ctx.fillText(`[${a.kind}]`, col2X + 26, dY + 78 + i * 34);
+          ctx.fillStyle = c.text;
+          ctx.fillText(truncateText(ctx, a.val, halfW - 122), col2X + 92, dY + 78 + i * 34);
+        });
+      }
+
+      // SECURITY & FIXES BLOCK
+      const sY = dY + detailBlockH + 22;
+      roundRect(ctx, 40, sY, W - 80, secBlockH, 14);
+      ctx.fillStyle = c.panel;
+      ctx.fill();
+      ctx.strokeStyle = secrets.length || smExposed ? c.danger : c.ok;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = c.warn;
+      ctx.font = "700 18px 'Chakra Petch', sans-serif";
+      ctx.fillText("SECRET FINDINGS & RECOMMENDED FIXES", 66, sY + 36);
+
+      let cy = sY + 72;
+      ctx.font = "500 16px 'IBM Plex Mono', monospace";
+      if (!secShow.length) {
+        ctx.fillStyle = c.ok;
+        ctx.fillText("✓ No hardcoded secret patterns detected in scanned bundles.", 66, cy);
+        cy += 40;
+      } else {
+        secShow.forEach((s) => {
+          const isCrit = s.severity === "CRITICAL" || s.severity === "HIGH";
+          ctx.fillStyle = isCrit ? c.danger : c.warn;
+          ctx.fillText(`[${s.severity}]`, 66, cy);
+          ctx.fillStyle = c.text;
+          ctx.fillText(truncateText(ctx, `${s.type}  |  File: ${s.file}  |  Masked: ${s.masked_value}`, W - 260), 174, cy);
+          cy += 40;
+        });
+      }
+
+      cy += 10;
+      ctx.fillStyle = c.secondary;
+      ctx.font = "700 16px 'Chakra Petch', sans-serif";
+      ctx.fillText("REMEDIATION ACTIONS:", 66, cy);
+      cy += 30;
+      ctx.font = "500 15px 'Plus Jakarta Sans', sans-serif";
+      if (!fixShow.length) {
+        ctx.fillStyle = c.muted;
+        ctx.fillText("• Maintain server-side secret storage and disable public source maps.", 66, cy);
+      } else {
+        fixShow.forEach((f) => {
+          ctx.fillStyle = c.text;
+          ctx.fillText(truncateText(ctx, `• ${f}`, W - 135), 66, cy);
+          cy += 32;
+        });
+      }
+
+      // Footer
+      ctx.fillStyle = c.muted;
+      ctx.font = "600 15px 'IBM Plex Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(
+        `A-PROJECT-OF-DARK-EMPIRE-TECH-PK  |  Owner: Sardar Daud Arain  |  ${new Date().toLocaleString()}`,
+        W / 2,
+        H - 34
+      );
+      ctx.textAlign = "left";
+    }
+
+    function exportFlowImage(format) {
+      if (!latestReport) return showStatus("Run an audit or load sample data first.", true);
+      const off = document.createElement("canvas");
+      renderFullResultCanvas(off, latestReport);
+      const host = (() => {
+        try { return new URL(latestReport.target).hostname.replace(/[^a-z0-9.-]/gi, "_"); }
+        catch { return "site"; }
+      })();
+      const mime = format === "jpg" ? "image/jpeg" : "image/png";
+      const quality = format === "jpg" ? 0.94 : undefined;
+      off.toBlob((blob) => {
+        if (!blob) return showStatus("Could not generate image.", true);
+        downloadBlob(blob, `dark-empire-audit-${host}.${format}`);
+        showStatus(`Downloaded full result flow as .${format.toUpperCase()}!`);
+        setTimeout(hideStatus, 2400);
+      }, mime, quality);
+    }
+
+    /* =========================
+       LIST RENDERERS
+       ========================= */
+    function renderFrontendList() {
+      if (!latestReport) return;
+      const q = el.feFilter.value.trim().toLowerCase();
+      const routes = (latestReport.frontend_routes || []).filter((u) => u.toLowerCase().includes(q));
+      el.frontendList.innerHTML = routes.length
+        ? routes.map((u) => `<div class="data-item"><span>${escapeHtml(u)}</span><button type="button" class="chip-btn copy-one" data-copy="${escapeHtml(u)}">Copy</button></div>`).join("")
+        : `<div class="data-item" style="color:var(--muted);">No matching frontend routes.</div>`;
+    }
+
+    function renderBackendList() {
+      if (!latestReport) return;
+      const q = el.beFilter.value.trim().toLowerCase();
+      const intList = ((latestReport.backend_apis && latestReport.backend_apis.internal) || []).filter((u) => u.toLowerCase().includes(q));
+      const extList = ((latestReport.backend_apis && latestReport.backend_apis.external) || []).filter((u) => u.toLowerCase().includes(q));
+      const items = [
+        ...intList.map((u) => `<div class="data-item"><span><span class="badge badge-int">INTERNAL</span>${escapeHtml(u)}</span><button type="button" class="chip-btn copy-one" data-copy="${escapeHtml(u)}">Copy</button></div>`),
+        ...extList.map((u) => `<div class="data-item"><span><span class="badge badge-ext">EXTERNAL</span>${escapeHtml(u)}</span><button type="button" class="chip-btn copy-one" data-copy="${escapeHtml(u)}">Copy</button></div>`)
+      ];
+      el.backendList.innerHTML = items.length
+        ? items.join("")
+        : `<div class="data-item" style="color:var(--muted);">No matching backend API endpoints.</div>`;
+    }
+
+    function renderSecurityList() {
+      if (!latestReport) return;
+      const secrets = (latestReport.secret_audit || []).filter((s) => {
+        if (activeSeverity === "ALL") return true;
+        if (activeSeverity === "HIGH") return s.severity === "CRITICAL" || s.severity === "HIGH";
+        return s.severity === "MEDIUM" || s.severity === "LOW";
+      });
+      const fixes = (latestReport.security_summary && latestReport.security_summary.fixes) || [];
+      const smExposed = Boolean(latestReport.source_maps && latestReport.source_maps.exposed);
+
+      const rows = [];
+      secrets.forEach((s) => {
+        const cls = s.severity === "CRITICAL" || s.severity === "HIGH" ? "badge-crit" : "badge-warn";
+        rows.push(`<div class="data-item"><div><span class="badge ${cls}">${escapeHtml(s.severity)}</span><strong>${escapeHtml(s.type)}</strong><br/>File: ${escapeHtml(s.file)} | Masked: ${escapeHtml(s.masked_value)}</div></div>`);
+      });
+      if (!secrets.length) {
+        rows.push(`<div class="data-item" style="color:var(--ok);">No matching secret patterns for filter: ${escapeHtml(activeSeverity)}.</div>`);
+      }
+      rows.push(`<div class="data-item"><div><span class="badge ${smExposed ? "badge-crit" : "badge-int"}">SOURCE MAPS</span>${smExposed ? "Exposed (.js.map publicly accessible)" : "Hidden / Safe"}</div></div>`);
+      fixes.forEach((f) => rows.push(`<div class="data-item"><div>• ${escapeHtml(f)}</div></div>`));
+      el.securityList.innerHTML = rows.join("");
+    }
+
+    function renderReport(data, sample = false) {
+      latestReport = data;
+      isSampleMode = sample;
+
+      const fe = data.frontend_routes || [];
+      const beInt = (data.backend_apis && data.backend_apis.internal) || [];
+      const beExt = (data.backend_apis && data.backend_apis.external) || [];
+      const grade = (data.security_summary && data.security_summary.grade) || "—";
+      const score = Number((data.security_summary && data.security_summary.score) ?? 0);
+
+      el.dataModeBadge.textContent = sample ? "SAMPLE DATA" : "LIVE AUDIT";
+      el.dataModeBadge.className = `source-badge ${sample ? "badge-sample" : "badge-live"}`;
+      el.scannedTargetLabel.textContent = data.target || "—";
+      el.scannedTimeStamp.textContent = new Date().toLocaleTimeString();
+
+      document.getElementById("statGrade").textContent = `${grade}${Number.isFinite(score) && score > 0 ? ` (${score})` : ""}`;
+      document.getElementById("scoreBarFill").style.width = `${Math.max(0, Math.min(100, score))}%`;
+      document.getElementById("statJs").textContent = String(data.scanned_js_files ?? 0);
+      document.getElementById("statFe").textContent = String(fe.length);
+      document.getElementById("statBe").textContent = String(beInt.length + beExt.length);
+      document.getElementById("statTime").textContent = `${data.scan_time_ms ?? 0}ms`;
+
+      renderFrontendList();
+      renderBackendList();
+      renderSecurityList();
+      renderFullResultCanvas(el.flowCanvasDisplay, data);
+
+      const flowUrl = data.flowchart_url || `${API_BASE}?url=${encodeURIComponent(data.target)}&mode=flowchart`;
+      el.flowchartImg.src = sample ? "" : flowUrl;
+      el.rawJsonBox.textContent = JSON.stringify(data, null, 2);
+
+      if (!sample && data.target) saveHistory(data.target, grade);
+      el.results.classList.add("visible");
+      setFlowMode("canvas");
+      setZoom(1);
+    }
+
+    function setFlowMode(mode) {
+      flowViewMode = mode;
+      const showCanvas = mode === "canvas";
+      el.flowCanvasDisplay.classList.toggle("hidden", !showCanvas);
+      el.flowSvgWrap.classList.toggle("hidden", showCanvas);
+      document.getElementById("flowModeCanvasBtn").classList.toggle("accent-outline", showCanvas);
+      document.getElementById("flowModeSvgBtn").classList.toggle("accent-outline", !showCanvas);
+      if (!showCanvas && isSampleMode) {
+        showStatus("Sample mode uses the built-in Full Result Map. Run a live audit to view the API SVG.");
+        setTimeout(hideStatus, 2600);
+        setFlowMode("canvas");
+      }
+    }
+
+    function setZoom(z) {
+      flowZoom = Math.max(0.6, Math.min(2.2, Number(z.toFixed(2))));
+      el.flowZoomWrap.style.transform = `scale(${flowZoom})`;
+      el.zoomLabel.textContent = `${Math.round(flowZoom * 100)}%`;
+    }
+
+    async function runAudit() {
+      const target = normalizeUrl(el.targetUrl.value);
+      el.targetUrl.value = target;
+      if (!target) return showStatus("Please enter a valid website URL.", true);
+
+      el.scanBtn.disabled = true;
+      el.scanBtn.textContent = "SCANNING...";
+      el.scanProgress.classList.add("active");
+      showStatus("Scanning HTML & JS bundles via Dark Empire Auditor API...");
+
+      try {
+        const res = await fetch(`${API_BASE}?url=${encodeURIComponent(target)}`);
+        const data = await res.json();
+        if (!res.ok || data.status !== "success") {
+          throw new Error(data.message || `API returned HTTP ${res.status}`);
+        }
+        renderReport(data, false);
+        hideStatus();
+      } catch (err) {
+        showStatus(`Live API error: ${err.message}. You can tap LOAD SAMPLE to test exports & flowchart.`, true);
+      } finally {
+        el.scanBtn.disabled = false;
+        el.scanBtn.textContent = "⚡ RUN AUDIT";
+        el.scanProgress.classList.remove("active");
+      }
+    }
+
+    /* =========================
+       EVENT BINDINGS
+       ========================= */
+    el.themeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = el.themeMenu.classList.toggle("open");
+      el.themeBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", () => {
+      el.themeMenu.classList.remove("open");
+      el.themeBtn.setAttribute("aria-expanded", "false");
+    });
+    document.querySelectorAll(".theme-opt").forEach((opt) => {
+      opt.addEventListener("click", () => {
+        applyTheme(opt.dataset.theme);
+        el.themeMenu.classList.remove("open");
+      });
+    });
+
+    el.scanBtn.addEventListener("click", runAudit);
+    el.sampleBtn.addEventListener("click", () => {
+      el.targetUrl.value = SAMPLE_REPORT.target;
+      renderReport(SAMPLE_REPORT, true);
+      showStatus("Loaded SAMPLE audit data so you can preview the big flowchart & PNG/JPG exports.");
+      setTimeout(hideStatus, 2800);
+    });
+    el.targetUrl.addEventListener("keydown", (e) => { if (e.key === "Enter") runAudit(); });
+
+    document.querySelectorAll(".preset-btn").forEach((b) => {
+      b.addEventListener("click", () => { el.targetUrl.value = b.dataset.url; runAudit(); });
+    });
+    el.historyChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".hist-btn");
+      if (btn) { el.targetUrl.value = btn.dataset.url; runAudit(); }
+    });
+    el.clearHistoryBtn.addEventListener("click", () => {
+      try { localStorage.removeItem(HISTORY_KEY); } catch {}
+      renderHistory();
+    });
+
+    document.querySelectorAll(".tab-btn[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn[data-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${tab}`));
+      });
+    });
+
+    document.getElementById("flowModeCanvasBtn").addEventListener("click", () => setFlowMode("canvas"));
+    document.getElementById("flowModeSvgBtn").addEventListener("click", () => setFlowMode("svg"));
+    document.getElementById("zoomInBtn").addEventListener("click", () => setZoom(flowZoom + 0.2));
+    document.getElementById("zoomOutBtn").addEventListener("click", () => setZoom(flowZoom - 0.2));
+    document.getElementById("zoomResetBtn").addEventListener("click", () => setZoom(1));
+    document.getElementById("fullscreenFlowBtn").addEventListener("click", () => {
+      if (!latestReport) return;
+      renderFullResultCanvas(el.modalFlowCanvas, latestReport);
+      el.flowModal.classList.add("open");
+    });
+    document.getElementById("closeFlowModalBtn").addEventListener("click", () => el.flowModal.classList.remove("open"));
+    el.flowModal.addEventListener("click", (e) => { if (e.target === el.flowModal) el.flowModal.classList.remove("open"); });
+
+    el.feFilter.addEventListener("input", renderFrontendList);
+    el.beFilter.addEventListener("input", renderBackendList);
+    document.querySelectorAll(".sev-pill").forEach((p) => {
+      p.addEventListener("click", () => {
+        activeSeverity = p.dataset.sev;
+        document.querySelectorAll(".sev-pill").forEach((x) => x.classList.toggle("active", x === p));
+        renderSecurityList();
+      });
+    });
+
+    document.getElementById("exportPngBtn").addEventListener("click", () => exportFlowImage("png"));
+    document.getElementById("exportJpgBtn").addEventListener("click", () => exportFlowImage("jpg"));
+    document.getElementById("modalPngBtn").addEventListener("click", () => exportFlowImage("png"));
+    document.getElementById("modalJpgBtn").addEventListener("click", () => exportFlowImage("jpg"));
+
+    document.getElementById("exportSvgBtn").addEventListener("click", async () => {
+      if (!latestReport) return;
+      if (isSampleMode) return showStatus("SVG flowchart download is available on live API scans.", true);
+      const flowUrl = latestReport.flowchart_url || `${API_BASE}?url=${encodeURIComponent(latestReport.target)}&mode=flowchart`;
+      try {
+        const res = await fetch(flowUrl);
+        const blob = await res.blob();
+        downloadBlob(blob, "dark-empire-flowchart.svg");
+      } catch {
+        window.open(flowUrl, "_blank");
+      }
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      if (latestReport) downloadFile(JSON.stringify(latestReport, null, 2), "dark-empire-audit.json", "application/json");
+    });
+    document.getElementById("exportTxtBtn").addEventListener("click", () => {
+      if (!latestReport) return;
+      const lines = [
+        "DARK EMPIRE JS SECRET & ARCHITECTURE AUDITOR REPORT",
+        `Target: ${latestReport.target}`,
+        `Grade: ${latestReport.security_summary?.grade || "—"} (${latestReport.security_summary?.score ?? "—"})`,
+        `JS Bundles: ${latestReport.scanned_js_files ?? 0}`,
+        "",
+        "=== FRONTEND ROUTES ===",
+        ...(latestReport.frontend_routes || []),
+        "",
+        "=== INTERNAL APIs ===",
+        ...((latestReport.backend_apis && latestReport.backend_apis.internal) || []),
+        "",
+        "=== EXTERNAL APIs ===",
+        ...((latestReport.backend_apis && latestReport.backend_apis.external) || []),
+        "",
+        "=== RECOMMENDED FIXES ===",
+        ...((latestReport.security_summary && latestReport.security_summary.fixes) || [])
+      ];
+      downloadFile(lines.join("\n"), "dark-empire-audit.txt", "text/plain");
+    });
+
+    document.getElementById("copyShareBtn").addEventListener("click", () => {
+      if (!latestReport) return;
+      const beInt = (latestReport.backend_apis && latestReport.backend_apis.internal) || [];
+      const beExt = (latestReport.backend_apis && latestReport.backend_apis.external) || [];
+      const msg = [
+        "🛡 Dark Empire Security Audit Summary",
+        `Target: ${latestReport.target}`,
+        `Grade: ${latestReport.security_summary?.grade || "—"} (${latestReport.security_summary?.score ?? "—"})`,
+        `JS Bundles: ${latestReport.scanned_js_files ?? 0}`,
+        `Frontend Routes: ${(latestReport.frontend_routes || []).length}`,
+        `Backend APIs: ${beInt.length} internal / ${beExt.length} external`,
+        `Secrets Found: ${(latestReport.secret_audit || []).length}`,
+        `Source Maps: ${latestReport.source_maps?.exposed ? "EXPOSED" : "Safe"}`,
+        "— Dark Empire Tech PK"
+      ].join("\n");
+      copyText(msg, "Copied shareable summary!");
+    });
+
+    document.getElementById("copyFeBtn").addEventListener("click", () => {
+      if (latestReport) copyText((latestReport.frontend_routes || []).join("\n"), "Copied frontend routes!");
+    });
+    document.getElementById("copyBeBtn").addEventListener("click", () => {
+      if (!latestReport) return;
+      const txt = [
+        "--- INTERNAL APIs ---",
+        ...((latestReport.backend_apis && latestReport.backend_apis.internal) || []),
+        "",
+        "--- EXTERNAL APIs ---",
+        ...((latestReport.backend_apis && latestReport.backend_apis.external) || [])
+      ].join("\n");
+      copyText(txt, "Copied backend APIs!");
+    });
+    document.getElementById("copyFixesBtn").addEventListener("click", () => {
+      if (latestReport && latestReport.security_summary) {
+        copyText((latestReport.security_summary.fixes || []).join("\n"), "Copied security fixes!");
+      }
+    });
+    document.getElementById("copyJsonBtn").addEventListener("click", () => {
+      if (latestReport) copyText(JSON.stringify(latestReport, null, 2), "Copied full JSON!");
+    });
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".copy-one");
+      if (btn && btn.dataset.copy) copyText(btn.dataset.copy, "Copied endpoint!");
+    });
+
+    try {
+      applyTheme(localStorage.getItem(THEME_KEY) || "obsidian-gold");
+    } catch {
+      applyTheme("obsidian-gold");
+    }
+    renderHistory();
+  </script>
+</body>
+</html>
